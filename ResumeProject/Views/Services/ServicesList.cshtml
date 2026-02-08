@@ -1,0 +1,82 @@
+﻿@model List<ResumeProject.Entities.Service>
+
+@{
+    ViewData["Title"] = "ServiceList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-bold text-white">Hizmetler</h3>
+                <p class="text-slate-400 text-sm mt-1">
+                    Sunmuş olduğunuz hizmetleri buradan yönetebilirsiniz
+                </p>
+            </div>
+
+            <a href="/Services/CreateService/"
+               class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90
+                      text-white px-5 py-2.5 rounded-xl font-semibold text-sm
+                      transition-all shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                Yeni Hizmet
+            </a>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid grid-cols-1 gap-4">
+            @foreach (var item in Model)
+            {
+                <div class="group bg-card-dark border border-slate-800 rounded-2xl
+                                p-5 flex items-start justify-between
+                                hover:border-primary/50 hover:bg-slate-800/40
+                                transition-all duration-300">
+
+                    <!-- Left -->
+                    <div class="flex items-start gap-5">
+                        <img src="@item.ImageUrl"
+                             class="w-20 h-20 rounded-full object-cover
+                                        border-2 border-slate-700
+                                        group-hover:border-primary transition" />
+
+                        <div class="space-y-2">
+                            <h4 class="text-white font-semibold text-lg">
+                                @item.Title
+                            </h4>
+
+                            <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+                                @item.Description
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3 opacity-80 group-hover:opacity-100 transition">
+                        <a href="/Services/UpdateService/@item.ServiceId"
+                           class="px-4 py-2 rounded-lg text-sm font-semibold
+                                      text-blue-400 border border-blue-400/20
+                                      hover:bg-blue-400/10 transition">
+                            Güncelle
+                        </a>
+
+                        <a href="/Services/DeleteService/@item.ServiceId"
+                           class="px-4 py-2 rounded-lg text-sm font-semibold
+                                      text-red-400 border border-red-400/20
+                                      hover:bg-red-400/10 transition">
+                            Sil
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Footer -->
+        <div class="text-slate-500 text-xs font-medium uppercase tracking-wider">
+            Toplam @Model.Count adet hizmet listeleniyor
+        </div>
+
+    </div>
+</div>

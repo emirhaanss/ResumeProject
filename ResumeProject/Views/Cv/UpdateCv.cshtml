@@ -1,0 +1,98 @@
+﻿@model ResumeProject.Entities.Cv
+@{
+    ViewData["Title"] = "Cv Düzenle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Başlık -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-white">CV Yönetimi</h2>
+            <p class="text-slate-400 text-sm mt-1">
+                CV dosyanızı yükleyebilir veya değiştirebilirsiniz
+            </p>
+        </div>
+
+        <!-- Kart -->
+        <div class="bg-card-dark border border-slate-800 rounded-2xl p-8">
+
+            <!-- Mevcut CV -->
+            <div class="mb-8">
+                <label class="text-slate-400 text-sm">Mevcut CV</label>
+
+                <div class="mt-3 flex items-center justify-between
+                            bg-slate-900/40 border border-slate-700
+                            rounded-xl px-5 py-4">
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-file-pdf text-purple-400 text-xl"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-white font-semibold">Yüklü CV</p>
+                            <p class="text-slate-400 text-xs">@Model?.CvUrl</p>
+                        </div>
+                    </div>
+
+                    @if (Model != null)
+                    {
+                        <a href="/Cv/DownloadCv"
+                           class="px-4 py-2 rounded-lg text-sm font-semibold
+                                      text-emerald-400 border border-emerald-400/20
+                                      hover:bg-emerald-400/10 transition">
+                            İndir
+                        </a>
+                    }
+                </div>
+            </div>
+
+
+            <!-- Upload Form -->
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+
+                <div>
+                    <label class="text-slate-300 text-sm">Yeni CV Yükle (PDF)</label>
+
+                    <div class="mt-2 border-2 border-dashed border-slate-700
+                                rounded-xl p-8 text-center hover:border-purple-500/40 transition">
+
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-purple-400 mb-3"></i>
+
+                        <p class="text-slate-300 font-medium">
+                            PDF dosyanızı seçin
+                        </p>
+                        <p class="text-slate-500 text-xs mt-1">
+                            Maksimum önerilen boyut: 5MB
+                        </p>
+
+                        <input type="file" name="cvFile" accept=".pdf"
+                               class="mt-4 text-sm text-slate-300" />
+                    </div>
+                </div>
+
+
+                <!-- Butonlar -->
+                <div class="flex justify-end gap-3 pt-4">
+
+                    <a href="/About/AboutList"
+                       class="px-5 py-2.5 rounded-xl text-slate-300 border border-slate-600
+                              hover:bg-slate-700/40 transition">
+                        İptal
+                    </a>
+
+                    <button type="submit"
+                            class="px-6 py-2.5 rounded-xl font-semibold
+                                   bg-purple-600 hover:bg-purple-700 transition text-white">
+                        CV Güncelle
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

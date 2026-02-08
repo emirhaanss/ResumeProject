@@ -1,0 +1,83 @@
+﻿<section id="contact">
+
+    <div class="container">
+
+        <!-- section title -->
+        <h2 class="section-title wow fadeInUp">Bana Yazın</h2>
+
+        <div class="spacer" data-height="60"></div>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <!-- contact info -->
+                <div class="contact-info">
+                    <h3 class="wow fadeInUp">İletişime geçmek ister misiniz?</h3>
+                    <p class="wow fadeInUp">
+                        Formu doldurabilir ya da mail atabilirsiniz
+                        <a href="mailto:emrhn.turann@gmail.com">email</a>. 👋
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <!-- Contact Form -->
+                <form method="post" asp-controller="Message" asp-action="SendMessage">
+
+                    <div class="row">
+                        <div class="column col-md-6">
+                            <div class="form-group">
+                                <input type="text"
+                                       class="form-control"
+                                       name="NameSurname"
+                                       placeholder="Adınız Soyadınız"
+                                       required />
+                            </div>
+                        </div>
+
+                        <div class="column col-md-6">
+                            <div class="form-group">
+                                <input type="email"
+                                       class="form-control"
+                                       name="Email"
+                                       placeholder="Mail adresiniz"
+                                       required />
+                            </div>
+                        </div>
+
+                        <div class="column col-md-12">
+                            <div class="form-group">
+                                <input type="text"
+                                       class="form-control"
+                                       name="Subject"
+                                       placeholder="Konu"
+                                       required />
+                            </div>
+                        </div>
+
+                        <div class="column col-md-12">
+                            <div class="form-group">
+                                <textarea name="MessageDetail"
+                                          class="form-control"
+                                          rows="5"
+                                          placeholder="Mesajınız"
+                                          required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-default">
+                        Gönder
+                    </button>
+
+                </form>
+                <!-- Contact Form end -->
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="spacer" data-height="96"></div>

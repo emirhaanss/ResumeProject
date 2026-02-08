@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Mesaj Listesi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+@model List<ResumeProject.Entities.Message>
+
+<div class="p-4 lg:p-8">
+    <div class="bg-slate-900/50 border border-slate-800 rounded-3xl p-6 mb-8 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-black text-white tracking-tight flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">inbox</span>
+                Gelen Mesajlar
+            </h2>
+            <p class="text-slate-400 text-sm mt-1">İletişim formundan gelen tüm talepleri buradan yönetebilirsiniz.</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-2xl">
+                <span class="text-blue-400 font-bold text-sm">@Model.Count(m => !m.IsRead) Okunmamış</span>
+            </div>
+            <div class="bg-slate-800 border border-slate-700 px-4 py-2 rounded-2xl">
+                <span class="text-slate-300 font-bold text-sm">Toplam @Model.Count</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 rounded-3xl overflow-hidden backdrop-blur-sm">
+        <div class="overflow-x-auto overflow-y-auto max-h-[65vh] custom-scrollbar">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-800/50 border-b border-slate-800">
+                        <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest">Gönderen</th>
+                        <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest">Konu / Mesaj</th>
+                        <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest">Tarih</th>
+                        <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest text-center">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/50">
+                    @foreach (var message in Model)
+                    {
+                        <tr class="group hover:bg-slate-800/30 transition-all duration-300 @(!message.IsRead ? "bg-primary/5" : "")">
+                            <td class="py-5 px-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0
+                                            @(!message.IsRead ? "bg-primary text-white shadow-[0_0_15px_rgba(59,130,246,0.5)]" : "bg-slate-800 text-slate-400")">
+                                        @(message.NameSurname?[0] ?? '?')
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-white truncate @(!message.IsRead ? "underline underline-offset-4 decoration-primary/50" : "")">
+                                            @message.NameSurname
+                                        </p>
+                                        <p class="text-xs text-slate-500 truncate">@message.Email</p>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="py-5 px-6">
+                                <div class="max-w-xs md:max-w-md lg:max-w-lg">
+                                    <div class="flex items-center gap-2">
+                                        @if (!message.IsRead)
+                                        {
+                                            <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                        }
+                                        <p class="text-sm @(!message.IsRead ? "text-white font-semibold" : "text-slate-400") truncate">
+                                            @message.Subject
+                                        </p>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="py-5 px-6">
+                                <div class="text-xs font-medium text-slate-500">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="material-symbols-outlined text-xs">calendar_today</span>
+                                        @message.SendDate.ToString("dd.MM.yyyy")
+                                    </div>
+                                    <div class="flex items-center gap-1.5 mt-1 opacity-60 italic">
+                                        <span class="material-symbols-outlined text-xs">schedule</span>
+                                        @message.SendDate.ToString("HH:mm")
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="py-5 px-6">
+                                <div class="flex items-center justify-center gap-3">
+                                    <a href="@Url.Action("MessageDetails", new { id = message.MessageId })"
+                                       class="p-2.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white rounded-xl transition-all duration-300 flex items-center justify-center shadow-lg"
+                                       title="Detayı Gör">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                    </a>
+                                    <a href="@Url.Action("DeleteMessage", new { id = message.MessageId })"
+                                       onclick="return confirm('Bu mesajı sonsuza dek silmek istediğine emin misin?')"
+                                       class="p-2.5 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl transition-all duration-300 flex items-center justify-center"
+                                       title="Mesajı Sil">
+                                        <span class="material-symbols-outlined text-sm">delete_sweep</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+        </div>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="p-20 text-center">
+            <span class="material-symbols-outlined text-6xl text-slate-700">drafts</span>
+            <p class="text-slate-500 mt-4 font-medium">Henüz bir mesajınız bulunmuyor.</p>
+        </div>
+    }
+</div>
+</div>
+
+<style>
+    /* Tablo kaydırma çubuğu özelleştirme */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 10px;
+    }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+</style>

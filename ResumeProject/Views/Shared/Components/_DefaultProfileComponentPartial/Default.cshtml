@@ -1,0 +1,11 @@
+﻿@model List<ResumeProject.Entities.About>
+@foreach (var item in Model)
+{
+    <div class="text-right">
+        <p class="text-sm font-bold">Admin</p>
+        <p class="text-xs text-slate-400">@item.NameSurname</p>
+    </div>
+    <div class="size-10 rounded-full bg-cover bg-center"
+         style="background-image: url('@item.ImageUrl')">
+    </div>
+}

@@ -1,0 +1,69 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Giriş</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 h-screen flex items-center justify-center">
+
+    <!-- Card -->
+    <div class="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl p-8">
+
+        <!-- Başlık -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white">Admin Giriş Paneli</h1>
+            <p class="text-gray-300 mt-2">Lütfen giriş yapınız</p>
+        </div>
+
+        <!-- Hata Mesajı -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="bg-red-500/20 text-red-200 p-3 rounded-lg mb-4 text-center">
+                @ViewBag.Error
+            </div>
+        }
+
+        <!-- Form -->
+        <form method="post" class="space-y-5">
+
+            <!-- Username -->
+            <div>
+                <label class="text-gray-300 text-sm">Kullanıcı Adı</label>
+                <input type="text" name="username" required
+                       class="w-full mt-1 px-4 py-3 bg-white/20 text-white placeholder-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-400"
+                       placeholder="admin" />
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="text-gray-300 text-sm">Şifre</label>
+                <input type="password" name="password" required
+                       class="w-full mt-1 px-4 py-3 bg-white/20 text-white placeholder-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-400"
+                       placeholder="••••••••" />
+            </div>
+
+            <!-- Button -->
+            <button type="submit"
+                    class="w-full bg-indigo-500 hover:bg-indigo-600 transition text-white py-3 rounded-lg font-semibold shadow-lg">
+                Giriş Yap
+            </button>
+
+        </form>
+
+        <!-- Alt yazı -->
+        <p class="text-center text-gray-400 text-xs mt-6">
+            © @DateTime.Now.Year Admin Panel
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+﻿@model ResumeProject.Entities.SocialMedia
+
+@{
+    ViewData["Title"] = "CreateSocialMedia";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="max-w-3xl mx-auto mt-10">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold text-white">Yeni Sosyal Medya Ekle</h2>
+
+        <a href="/SocialMedia/SocialMediaList"
+           class="text-slate-400 hover:text-white transition">
+            ← Listeye Dön
+        </a>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+
+        <form method="post">
+
+            <!-- SOCIAL MEDIA NAME -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">
+                    Sosyal Medya Adı
+                </label>
+                <input type="text"
+                       asp-for="SocialMediaTitle"
+                       placeholder="Örn: LinkedIn"
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700
+                              text-white px-4 py-3 focus:outline-none
+                              focus:ring-2 focus:ring-primary/60" />
+            </div>
+
+            <!-- URL -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">
+                    Profil URL
+                </label>
+                <input type="text"
+                       asp-for="SocialMediaURL"
+                       placeholder="https://linkedin.com/in/..."
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700
+                              text-white px-4 py-3 focus:outline-none
+                              focus:ring-2 focus:ring-primary/60" />
+            </div>
+
+            <!-- ICON -->
+            <div class="mb-8">
+                <label class="block text-sm font-medium text-slate-300 mb-2">
+                    İkon (Font Awesome)
+                </label>
+                <input type="text"
+                       asp-for="Icon"
+                       placeholder="fab fa-linkedin-in"
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700
+                              text-white px-4 py-3 focus:outline-none
+                              focus:ring-2 focus:ring-primary/60" />
+
+                <p class="text-xs text-slate-500 mt-2">
+                    Örnekler:
+                    <span class="text-slate-300">fab fa-github</span>,
+                    <span class="text-slate-300">fab fa-instagram</span>,
+                    <span class="text-slate-300">fab fa-x-twitter</span>
+                </p>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex items-center justify-end gap-4">
+                <a href="/SocialMedia/SocialMediaList"
+                   class="px-5 py-2 rounded-lg bg-slate-800 text-slate-300
+                          hover:bg-slate-700 transition">
+                    İptal
+                </a>
+
+                <button type="submit"
+                        class="px-6 py-2 rounded-lg bg-primary text-white
+                               font-semibold hover:bg-blue-500 transition">
+                    Kaydet
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

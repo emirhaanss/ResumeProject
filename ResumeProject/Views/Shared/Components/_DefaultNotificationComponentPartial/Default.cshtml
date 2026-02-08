@@ -1,0 +1,91 @@
+﻿@model List<ResumeProject.Entities.Message>
+
+<div class="relative flex items-center gap-3">
+    <button id="notifBtn" type="button"
+            class="relative p-2 text-slate-400 hover:text-white transition-all duration-300 focus:outline-none">
+        <span class="material-symbols-outlined text-[28px]">notifications</span>
+        @if (Model.Any())
+        {
+            <span class="absolute top-1.5 right-1.5 size-2.5 bg-red-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+        }
+    </button>
+
+    <div id="notifPopup"
+         class="absolute right-0 top-full mt-3 w-80
+                bg-slate-900 border border-slate-800 rounded-2xl
+                shadow-2xl z-[999] overflow-hidden
+                invisible opacity-0 translate-y-2 transition-all duration-200 ease-out">
+
+        <div class="p-4 border-b border-slate-800 bg-slate-800/30 flex justify-between items-center">
+            <span class="text-sm font-bold text-white">Bildirimler</span>
+            <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-bold">@Model.Count Yeni</span>
+        </div>
+
+        <div class="max-h-80 overflow-y-auto custom-scrollbar">
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <a href="/Message/MessageDetails/@item.MessageId"
+                       class="flex items-center gap-3 p-4 border-b border-slate-800/50 hover:bg-slate-800/50 transition-colors group">
+                        <div class="size-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400 group-hover:bg-primary group-hover:text-white transition-all">
+                            @(item.NameSurname?[0] ?? '?')
+                        </div>
+                        <div class="flex-1 min-w-0 text-left">
+                            <p class="text-sm font-semibold text-slate-200 truncate">@item.NameSurname</p>
+                            <p class="text-[11px] text-slate-500 truncate">@item.Subject</p>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="p-8 text-center text-slate-500 text-sm italic">Yeni mesaj yok.</div>
+            }
+        </div>
+
+        <a href="/Message/MessageList" class="block p-3 text-center text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition-all border-t border-slate-800">
+            Tümünü Gör
+        </a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const btn = document.getElementById('notifBtn');
+        const popup = document.getElementById('notifPopup');
+
+        if (btn && popup) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isOpen = !popup.classList.contains('invisible');
+
+                if (isOpen) {
+                    closePopup();
+                } else {
+                    openPopup();
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!popup.contains(e.target) && e.target !== btn) {
+                    closePopup();
+                }
+            });
+
+            function openPopup() {
+                popup.classList.remove('invisible', 'opacity-0', 'translate-y-2');
+                popup.classList.add('opacity-100', 'translate-y-0');
+            }
+
+            function closePopup() {
+                popup.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    popup.classList.add('invisible');
+                }, 200);
+            }
+        }
+    })();
+</script>

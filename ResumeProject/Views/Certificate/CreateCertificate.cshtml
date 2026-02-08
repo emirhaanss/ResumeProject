@@ -1,0 +1,112 @@
+﻿@model ResumeProject.Entities.Certificate
+
+@{
+    ViewData["Title"] = "CreateCertificate";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-bold text-white">Yeni Sertifika Ekle</h3>
+                <p class="text-slate-400 text-sm mt-1">
+                    Cv'nize yeni bir sertifika ekleyin.
+                </p>
+            </div>
+
+            <a href="/Certificate/CertificateList"
+               class="flex items-center gap-2 bg-slate-700 hover:bg-slate-600
+                      text-white px-5 py-2.5 rounded-lg font-bold text-sm transition">
+                <span class="material-symbols-outlined" style="font-size:20px;">arrow_back</span>
+                Geri Dön
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-card-dark rounded-xl border border-slate-800 shadow-2xl">
+            <div class="p-8">
+                <form method="post" class="space-y-6">
+
+                    <!-- Project Title -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-300">
+                            Proje Başlığı
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2
+                                         material-symbols-outlined text-slate-500">
+                                title
+                            </span>
+                            <input asp-for="CertificateName"
+                                   type="text"
+                                   required
+                                   class="w-full pl-12 pr-4 py-3
+                                          bg-slate-900/50 border border-slate-700
+                                          rounded-lg text-white placeholder-slate-500
+                                          focus:outline-none focus:ring-2 focus:ring-primary
+                                          transition"
+                                   placeholder="Örn: İleri Seviye Programlama" />
+                        </div>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-300">
+                            Sertifika Tarihi
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2
+                                         material-symbols-outlined text-slate-500">
+                                calendar_month
+                            </span>
+                            <input asp-for="CertificateDate"
+                                   type="text"
+                                   class="w-full pl-12 pr-4 py-3
+                                          bg-slate-900/50 border border-slate-700
+                                          rounded-lg text-white placeholder-slate-500
+                                          focus:outline-none focus:ring-2 focus:ring-primary
+                                          transition"
+                                   placeholder="2025 Haziran" />
+                        </div>
+                        
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex gap-4 pt-6 border-t border-slate-800">
+                        <button type="submit"
+                                class="flex-1 flex items-center justify-center gap-2
+                                       bg-primary hover:bg-primary/90
+                                       text-white px-6 py-3 rounded-lg
+                                       font-bold transition shadow-lg shadow-primary/20">
+                            <span class="material-symbols-outlined">add</span>
+                            Sertifikayı Oluştur
+                        </button>
+
+                        <a href="/Certificate/CertificateList"
+                           class="flex-1 flex items-center justify-center gap-2
+                                  bg-slate-700 hover:bg-slate-600
+                                  text-white px-6 py-3 rounded-lg
+                                  font-bold transition">
+                            <span class="material-symbols-outlined">close</span>
+                            İptal Et
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+            <div class="flex gap-3">
+                <span class="material-symbols-outlined text-blue-400">info</span>
+                <p class="text-xs text-slate-400">
+                   Sertifikalarınızı bu sayfa üzerinden ekleyebilirsiniz
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>

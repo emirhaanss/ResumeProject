@@ -1,0 +1,8 @@
+﻿@model List<ResumeProject.Entities.Category>
+<ul class="portfolio-filter list-inline wow fadeInUp">
+    <li class="current list-inline-item" data-filter="*">Tümü</li>
+    @foreach (var item in Model)
+    {
+        <li class="list-inline-item" data-filter=".creaative">@item.CategoryName</li>
+    }
+</ul>

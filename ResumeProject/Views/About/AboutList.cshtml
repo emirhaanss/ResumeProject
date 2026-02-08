@@ -1,0 +1,153 @@
+﻿@model List<ResumeProject.Entities.About>
+
+@{
+    ViewData["Title"] = "ReferenceList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- BAŞLIK + CV -->
+        <div class="flex items-center justify-between">
+
+            <!-- SOL -->
+            <div>
+                <h3 class="text-2xl font-bold text-white">Hakkımda</h3>
+                <p class="text-slate-400 text-sm mt-1">
+                    Hakkımda bilgilerini yönetin
+                </p>
+            </div>
+
+            <!-- SAĞ : CV -->
+            <div class="bg-card-dark border border-slate-800 rounded-2xl px-5 py-4
+                        hover:border-purple-500/40 transition group">
+
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                        <i class="fa-solid fa-file-arrow-down text-purple-400"></i>
+                    </div>
+
+                    <div class="leading-tight">
+                        <p class="text-slate-400 text-xs">CV Dosyası</p>
+                        <p class="text-white text-sm font-semibold">İncele / Güncelle</p>
+                    </div>
+
+                    <div class="flex gap-2 ml-4">
+                        <a href="/Cv/UpdateCv"
+                           class="px-3 py-1.5 rounded-lg text-xs font-semibold
+                                  text-emerald-400 border border-emerald-400/20
+                                  hover:bg-emerald-400/10 transition">
+                            İncele / Düzenle
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- HAKKIMDA LİSTE -->
+        <div class="grid grid-cols-1 gap-4">
+            @foreach (var item in Model)
+            {
+                <div class="group bg-card-dark border border-slate-800 rounded-2xl
+                        p-5 flex items-center justify-between
+                        hover:border-primary/50 hover:bg-slate-800/40
+                        transition-all duration-300">
+
+                    <div class="flex items-start gap-5">
+                        <img src="@item.ImageUrl"
+                             class="w-20 h-20 rounded-full object-cover
+                                        border-2 border-slate-700
+                                        group-hover:border-primary transition" />
+
+                        <div class="space-y-2">
+                            <h4 class="text-white font-semibold text-lg">
+                                @item.NameSurname
+                            </h4>
+
+                            <p class="text-slate-300 text-base leading-relaxed max-w-2xl">
+                                @item.Description
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 opacity-80 group-hover:opacity-100 transition">
+                        <a href="/About/UpdateAbout/@item.AboutId"
+                           class="px-4 py-2 rounded-lg text-sm font-semibold
+                                      text-blue-400 border border-blue-400/20
+                                      hover:bg-blue-400/10 transition">
+                            Güncelle
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+
+        <!-- İSTATİSTİK KARTLARI -->
+        <div class="mt-10">
+            <h3 class="text-xl font-bold text-white mb-6">
+                Kariyer İstatistikleri
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <!-- Biten Projeler -->
+                <div class="bg-card-dark border border-slate-800 rounded-2xl p-6
+                    hover:border-emerald-500/40 transition group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-sm">Biten Projeler</p>
+                            <h2 class="text-3xl font-bold text-white">
+                                @ViewBag.CompletedProjects
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referanslar -->
+                <div class="bg-card-dark border border-slate-800 rounded-2xl p-6
+                            hover:border-blue-500/40 transition group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-blue-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-sm">Referanslar</p>
+                            <h2 class="text-3xl font-bold text-white">
+                                @ViewBag.CountTestimonials
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sertifikalar -->
+                <div class="bg-card-dark border border-slate-800 rounded-2xl p-6
+                    hover:border-yellow-500/40 transition group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-award text-yellow-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-sm">Alınan Sertifikalar</p>
+                            <h2 class="text-3xl font-bold text-white">
+                                @ViewBag.CertificateCount
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="text-slate-500 text-xs font-medium uppercase tracking-wider">
+            Hakkımda Sayfası Listeleniyor.!
+        </div>
+
+    </div>
+</div>

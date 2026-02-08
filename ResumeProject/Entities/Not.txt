@@ -1,0 +1,1 @@
+﻿Entities klasörü bizim SQL'deki tabloların C# karşılığı olan sınıfları tutar.

@@ -1,0 +1,167 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Portfolio Admin Dashboard</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ✅ FONT AWESOME (EKSİK OLAN BUYDU) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#181818",
+                        "sidebar-dark": "#121212",
+                        "card-dark": "#222222",
+                    },
+                    fontFamily: {
+                        display: ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar-item-active {
+            background-color: rgba(25,127,230,.15);
+            border-right: 3px solid #197fe6;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 flex min-h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-sidebar-dark border-r border-slate-800 fixed inset-y-0 left-0 z-50 flex flex-col">
+
+        <!-- LOGO -->
+        <div class="p-6 flex items-center gap-3">
+            <div class="size-9 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-white">terminal</span>
+            </div>
+            <div>
+                <h1 class="text-white text-lg font-bold">Admin Panel</h1>
+                <p class="text-slate-500 text-xs">Yönetici</p>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+
+            <a href="/Dashboard/DashboardList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Dashboard" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+
+            <a href="/About/AboutList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "About" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">person</span>
+                Hakkımda
+            </a>
+
+            <a href="/Experience/ExperienceList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Experience" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">work</span>
+                Deneyimlerim
+            </a>
+
+            <a href="/Portfolio/PortfolioList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Portfolio" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">layers</span>
+                Projelerim
+            </a>
+
+            <a href="/Services/ServicesList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Services" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">design_services</span>
+                Hizmetlerim
+            </a>
+
+            <a href="/Testimonials/TestimonialsList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Testimonials" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">forum</span>
+                Referanslarım
+            </a>
+
+            <a href="/Message/MessageList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "Message" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <span class="material-symbols-outlined">mail</span>
+                Mesajlar
+            </a>
+
+            <a href="/SocialMedia/SocialMediaList"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg
+               @(currentController == "SocialMedia" ? "sidebar-item-active text-white" : "text-slate-400 hover:bg-slate-800 hover:text-white")">
+                <i class="fa-solid fa-share-nodes text-lg"></i>
+                Sosyal Medya
+            </a>
+
+        </nav>
+
+        <!-- ALT -->
+        <div class="p-4 border-t border-slate-800">
+            <a href="/Default/Index"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white">
+                <span class="material-symbols-outlined">home</span>
+                Siteye Git
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="ml-64 flex-1 flex flex-col h-screen">
+        <header class="h-16 border-b border-slate-800 bg-background-dark flex items-center justify-between px-8">
+            <h2 class="text-white font-bold">CV ADMİN PANELİ</h2>
+
+            <div class="flex items-center gap-4">
+                @await Component.InvokeAsync("_DefaultNotificationComponentPartial")
+
+                @await Component.InvokeAsync("_DefaultProfileComponentPartial")
+            </div>
+
+        </header>
+
+        @RenderBody()
+    </main>
+
+</body>
+</html>
